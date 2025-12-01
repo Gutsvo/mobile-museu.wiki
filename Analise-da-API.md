@@ -1,0 +1,65 @@
+# Análise da API — The Metropolitan Museum of Art Collection API
+
+## Documentação Oficial
+https://metmuseum.github.io/
+
+## URL Base da API
+https://collectionapi.metmuseum.org/public/collection/v1/
+
+
+---
+
+# Autenticação
+- **Nenhuma necessidade de login**
+- **Nenhuma API Key é exigida**
+- A API é totalmente pública e gratuita
+
+---
+
+# Endpoints Disponíveis
+
+| Endpoint | Descrição |
+|---------|-----------|
+| **GET /objects** | Retorna todos os IDs de objetos do museu |
+| **GET /objects/{objectID}** | Retorna os dados completos de uma obra |
+| **GET /departments** | Lista todos os departamentos |
+| **GET /search** | Busca baseada em termos e filtros |
+
+---
+
+# Endpoints Utilizados na Aplicação
+
+A aplicação utilizará:
+
+- **/search**
+- **/objects/{objectID}**
+- **Opcional:** /departments (para filtro avançado)
+
+---
+
+# Parâmetros de Cada Método
+
+## **GET /search**
+
+| Parâmetro | Tipo | Obrigatório | Descrição |
+|----------|------|-------------|-----------|
+| `q` | string | Sim | Termo de busca |
+| `hasImages` | boolean | Não | Filtra apenas obras com imagem |
+| `departmentId` | int | Não | Filtra por departamento |
+| `isHighlight` | boolean | Não | Apenas obras destacadas |
+
+---
+
+# Exemplo de Resposta – /search
+```json
+{
+  "total": 27,
+  "objectIDs": [437329, 436535, 436121]
+}
+```
+
+##
+| Campo | Tipo | Descrição |
+| ----- | ------ | -------- |
+| `total` | int | Quantidade de resultados |
+| `objectIDs` | array[int] | IDs das obras que correspondem à busca |
