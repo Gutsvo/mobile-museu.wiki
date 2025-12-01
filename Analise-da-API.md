@@ -1,4 +1,4 @@
-# Análise da API — The Metropolitan Museum of Art Collection API
+# The Metropolitan Museum of Art Collection API
 
 ## Documentação Oficial
 https://metmuseum.github.io/
